@@ -1,0 +1,628 @@
+
+from openpyxl import load_workbook
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t = []
+T = []
+for row in sheet.iter_rows(min_row=1, max_row=5657, min_col=0, max_col=24, values_only=True):
+    t.append(row[0])
+    T.append(row[1])
+wb.close()
+print(f"List A length: {len(t)}")
+print(f"List B length: {len(T)}")
+print(f"Last item in List A: {t[-1]}")
+print(f"Last item in List B: {T[-1]}")
+
+import matplotlib.pyplot as plt
+import numpy as np
+target_T = 10
+indices = [i for i, val in enumerate(T) if val == target_T]
+plt.figure(figsize=(12, 6))
+plt.plot(t, T, label='Temperature Profile', color='blue', alpha=0.6)
+for idx in indices:
+    if 0 < idx < len(t) - 1:
+       
+        dT = T[idx+1] - T[idx-1]
+        dt = t[idx+1] - t[idx-1]
+        
+        slope = dT / dt if dt != 0 else 0
+
+        plt.scatter(t[idx], T[idx], color='red', s=100, zorder=5)
+        t_segment = np.linspace(t[idx] - 2, t[idx] + 2, 10) 
+        T_tangent = slope * (t_segment - t[idx]) + T[idx]
+        plt.plot(t_segment, T_tangent, 'r--', lw=2)
+
+        plt.annotate(f'Slope: {slope:.4f}', (t[idx], T[idx]), 
+                     textcoords="offset points", xytext=(0,15), 
+                     ha='center', fontsize=10, fontweight='bold', color='red')
+        
+        print(f"At t={t[idx]}, T={T[idx]}: Calculated Slope is {slope:.4f}")
+plt.axhline(10, color='gray', linestyle=':', alpha=0.5, label='T = 10 Line')
+plt.title('Temperature vs Time: Slope Analysis at T=10', fontsize=14)
+plt.xlabel('Time (t)', fontsize=12)
+plt.ylabel('Temperature (T)', fontsize=12)
+plt.axhline(0, color='black', lw=1)
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+
+
+import matplotlib.pyplot as plt
+import numpy as np
+target_T = 10
+
+
+differences = [abs(val - target_T) for val in T]
+indices = np.argsort(differences)[:2]
+indices = sorted(indices)
+print(f"{'Index':<10} | {'Time (t)':<12} | {'Actual T':<10} | {'Calculated Slope':<15}")
+print("-" * 55)
+
+plt.figure(figsize=(12, 6))
+plt.plot(t, T, label='Temperature Profile', color='blue', alpha=0.6)
+
+for idx in indices:
+    if 0 < idx < len(t) - 1:
+     
+        dT = T[idx+1] - T[idx-1]
+        dt = t[idx+1] - t[idx-1]
+        slope = dT / dt if dt != 0 else 0
+        
+        
+        print(f"{idx:<10} | {t[idx]:<12.2f} | {T[idx]:<10.4f} | {slope:<15.4f}")
+    
+        plt.scatter(t[idx], T[idx], color='red', s=100, zorder=5)
+        plt.annotate(f'Slope: {slope:.4f}\n(T={T[idx]:.2f})', 
+                     (t[idx], T[idx]), textcoords="offset points", 
+                     xytext=(0,15), ha='center', color='red', fontweight='bold')
+plt.axhline(10, color='black', linestyle='--', alpha=0.3, label='Target T=10')
+plt.title('Slope Analysis at Values Nearest to T=10')
+plt.xlabel('Time (t)')
+plt.ylabel('Temperature (T)')
+plt.grid(True, alpha=0.2)
+plt.legend()
+plt.show()
+
+import matplotlib.pyplot as plt
+
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_w1=[]
+T_w1=[]
+for row in sheet.iter_rows(min_row=1, max_row=4158, min_col=0, max_col=24, values_only=True):
+    
+    t_w1.append(row[3])
+    T_w1.append(row[4])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_w1, T_w1, 
+         color='#1f77b4',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+        
+         markersize=1,         # Size of markers
+         label='Supercooling of water i)')  # Legend label
+
+# 4. LABELS AND TITLE
+plt.title('Graph of temperature against time to show the supercooling of water i)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time (s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+
+# 5. STYLING
+plt.grid(True, linestyle='--', alpha=0.6) # Add a light dashed grid
+plt.axhline(0, color='black', lw=1)       # Highlight the 0 line on Y-axis
+plt.axvline(0, color='black', lw=1)       # Highlight the 0 line on X-axis
+
+# 6. FINISHING TOUCHES
+plt.legend(loc='best')   # Automatically places legend in the best empty spot
+plt.show()
+
+import matplotlib.pyplot as plt
+
+# 1. YOUR DATA
+# Replace these with your actual lists
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_w2=[]
+T_w2=[]
+for row in sheet.iter_rows(min_row=1, max_row=4451, min_col=0, max_col=24, values_only=True):
+    
+    t_w2.append(row[6])
+    T_w2.append(row[7])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_w2, T_w2,
+         linestyle='-',        
+         label='supercooling of water ii)')  
+plt.title('Graph of temperature against time to show the supercooling of water ii)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) 
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_w3=[]
+T_w3=[]
+for row in sheet.iter_rows(min_row=1, max_row=4216, min_col=0, max_col=24, values_only=True):
+    
+    t_w3.append(row[9])
+    T_w3.append(row[10])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_w3, T_w3,
+         linestyle='-',        
+         label='Supercooling of water iii)')  
+plt.title('Graph of temperature against time to show the supercooling of water iii)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_w3, T_w3, 
+         color='#FFA500',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label='Supercooling of water iii)')
+plt.plot(t_w2, T_w2, 
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label='supercooling of water ii)')
+plt.plot(t_w1, T_w1, 
+         color='green'  ,    # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+        
+         markersize=1,         # Size of markers
+         label='Supercooling of water i)')
+plt.title('Graph of temperature against time to show the supercooling of water', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+import matplotlib.pyplot as plt
+
+def get_derivative(t_list, T_list):
+    """Calculates dT/dt using the Central Difference Method."""
+    slopes = []
+    # Loop from the second item to the second-to-last item
+    for i in range(1, len(t_list) - 1):
+        dT = T_list[i+1] - T_list[i-1]
+        dt = t_list[i+1] - t_list[i-1]
+        slopes.append(dT / dt if dt != 0 else 0)
+    return slopes
+
+# 1. Calculate the derivatives
+slope_w1 = get_derivative(t_w1, T_w1)
+slope_w2 = get_derivative(t_w2, T_w2)
+slope_w3 = get_derivative(t_w3, T_w3)
+
+# 2. Setup the plot
+plt.figure(figsize=(10, 5), dpi=100)
+
+# 3. Plot the derivatives 
+# We slice the time lists [1:-1] to match the length of the slope lists
+plt.plot(t_w1[1:-1], slope_w1, color='green', linewidth=1, label='dT/dt (i)')
+plt.plot(t_w2[1:-1], slope_w2, color='blue', linewidth=1, label='dT/dt (ii)')
+plt.plot(t_w3[1:-1], slope_w3, color='#FFA500', linewidth=1, label='dT/dt (iii)')
+
+# 4. Labeling and Accuracy
+plt.title('Rate of Temperature Change (Derivatives)', fontsize=14, fontweight='bold')
+plt.xlabel('Time (s)', fontsize=12)
+plt.ylabel('Rate of Change (C/s)', fontsize=12)
+
+# Add a horizontal line at 0 to show where cooling stops/plateaus
+plt.axhline(0, color='black', lw=1, linestyle='--')
+plt.grid(True, linestyle='--', alpha=0.6)
+plt.legend(loc='best')
+
+plt.tight_layout()
+plt.show()
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.signal import savgol_filter
+
+def get_ultra_smooth_derivative(t_list, T_list, window=301, poly=3):
+    """
+    Calculates derivative and applies a heavy Savitzky-Golay filter.
+    'window' must be an odd integer. Increase it for more smoothing.
+    """
+    # Convert to numpy arrays for math operations
+    t_arr = np.array(t_list)
+    T_arr = np.array(T_list)
+    
+    # Calculate derivative
+    dy = np.diff(T_arr)
+    dx = np.diff(t_arr)
+    raw_slope = dy / dx
+    
+    # Apply heavy smoothing
+    # window_length: try 51, 81, or 101 for very noisy data
+    smoothed_slope = savgol_filter(raw_slope, window_length=window, polyorder=poly)
+    
+    return t_arr[:-1], smoothed_slope
+
+# 1. CALCULATE WITH HEAVY SMOOTHING
+# I've set the window to 81 for a very clear line
+t1_p, s1 = get_ultra_smooth_derivative(t_w1, T_w1, window=301)
+t2_p, s2 = get_ultra_smooth_derivative(t_w2, T_w2, window=301)
+t3_p, s3 = get_ultra_smooth_derivative(t_w3, T_w3, window=301)
+
+# 2. SETUP THE GRAPH
+plt.figure(figsize=(12, 4), dpi=100)
+
+plt.plot(t1_p, s1, color='green', label='Rate (i)', lw=2)
+plt.plot(t2_p, s2, color='blue', label='Rate (ii)', lw=2)
+plt.plot(t3_p, s3, color='#FFA500', label='Rate (iii)', lw=2)
+
+# 3. CENTER ON ZERO
+# Find the maximum swing in the data to keep the 0-line dead center
+combined_max = max(np.max(np.abs(s1)), np.max(np.abs(s2)), np.max(np.abs(s3)))
+plt.ylim(-combined_max * 1.2, combined_max * 1.2)
+
+# 4. FINAL STYLING
+plt.axhline(0, color='black', lw=2, zorder=1) # The target Zero-Line
+plt.title('Cleaned Rate of Temperature Change (dT/dt)', fontsize=14)
+plt.xlabel('Time (s)')
+plt.ylabel('°C per Second')
+plt.grid(True, linestyle=':', alpha=0.6)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+
+
+import numpy as np
+
+def find_20s_plateaus(t_list, T_list, dataset_name="Dataset"):
+    """
+    Finds a 20s plateau before and after the coldest point 
+    specifically between 3°C and 7°C.
+    """
+    t = np.array(t_list)
+    T = np.array(T_list)
+    
+    # 1. Find the coldest point (supercooling vertex)
+    min_idx = np.argmin(T)
+    
+    # 2. Define 20-second window
+    dt = t[1] - t[0]
+    pts = int(20 / dt)
+    
+    def search_segment(search_indices):
+        best_var = float('inf')
+        best_window = None
+        
+        # Iterate through indices in this segment
+        for i in range(search_indices[0], search_indices[-1] - pts):
+            window_T = T[i : i + pts]
+            # Constraint: Must be between 3 and 7 degrees
+            if np.all((window_T >= 3) & (window_T <= 7)):
+                current_var = np.var(window_T)
+                if current_var < best_var:
+                    best_var = current_var
+                    best_window = (t[i], t[i + pts], np.mean(window_T))
+        return best_window
+
+    # 3. Search segments
+    before_indices = np.where(t < t[min_idx])[0]
+    after_indices = np.where(t > t[min_idx])[0]
+    
+    plat_before = search_segment(before_indices) if len(before_indices) > pts else None
+    plat_after = search_segment(after_indices) if len(after_indices) > pts else None
+
+    # 4. Print Summary
+    print(f"\n--- {dataset_name} 20s Plateau Results ---")
+    if plat_before:
+        print(f"Pre-Coldest  (Cooling): {plat_before[0]:.1f}s to {plat_before[1]:.1f}s | Avg T: {plat_before[2]:.2f}°C")
+    else:
+        print("Pre-Coldest: No 20s window found between 3-7°C")
+        
+    if plat_after:
+        print(f"Post-Coldest (Freezing): {plat_after[0]:.1f}s to {plat_after[1]:.1f}s | Avg T: {plat_after[2]:.2f}°C")
+    else:
+        print("Post-Coldest: No 20s window found between 3-7°C")
+
+    return plat_before, plat_after
+
+# Run for your datasets
+results_i = find_20s_plateaus(t_w1, T_w1, "Dataset i")
+results_ii = find_20s_plateaus(t_w2, T_w2, "Dataset ii")
+results_iii = find_20s_plateaus(t_w3, T_w3, "Dataset iii")
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_weth1=[]
+T_weth1=[]
+for row in sheet.iter_rows(min_row=1, max_row=6051, min_col=0, max_col=24, values_only=True):
+    
+    t_weth1.append(row[12])
+    T_weth1.append(row[13])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_weth1, T_weth1,
+         linestyle='-',        
+         label='Supercooling of water-ethanol i)')  # Legend label
+plt.title('Graph of temperature against time to show the supercooling of water-ethanol solution i)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+
+
+wb = load_workbook('cool2.xlsx',data_only=True, read_only=True)
+sheet = wb.active
+t_weth2=[]
+T_weth2=[]
+for row in sheet.iter_rows(min_row=1, max_row=3197, min_col=0, max_col=24, values_only=True):    
+    t_weth2.append(row[1])
+    T_weth2.append(row[2])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_weth2,T_weth2 ,
+         linestyle='-',        
+         label='Supercooling of water-ethanol ii')  # Legend label
+plt.title('Graph of temperature against time to show the supercooling of water-ethanol solution ii)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+
+
+wb = load_workbook('cool2.xlsx',data_only=True, read_only=True) 
+sheet = wb.active
+t_weth3=[] 
+T_weth3=[]
+for row in sheet.iter_rows(min_row=1, max_row=3797, min_col=0, max_col=24, values_only=True):
+    t_weth3.append(row[4])
+    T_weth3.append(row[5]) 
+wb.close()
+plt.figure(figsize=(10, 5), dpi=100) 
+plt.plot(t_weth3,T_weth3 , linestyle='-', label='Supercooling of water-ethanol iii')  # Legend label 
+plt.title('Graph of temperature against time to show the supercooling of water-ethanol solution iii)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12) 
+plt.ylabel('Temperature(C)', fontsize=12) 
+plt.grid(True, linestyle='--', alpha=0.6) # 
+plt.axhline(0, color='black', lw=1) 
+plt.axvline(0, color='black', lw=1) 
+plt.legend(loc='best') 
+plt.show()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_weth1, T_weth1, 
+         color='#FFA500',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label='Supercooling of water-ethanol i)')
+plt.plot(t_weth2, T_weth2, 
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label='supercooling of water-ethanol ii)')
+plt.plot(t_weth3, T_weth3, 
+         color='green'  ,    # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+        
+         markersize=1,         # Size of markers
+         label='Supercooling of water-ethnaol iii)')
+plt.title('Graph of temperature against time to show the supercooling of water-ethanol solutions for different concentrations', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_ws=[]
+T_ws=[]
+for row in sheet.iter_rows(min_row=1, max_row=5898, min_col=0, max_col=24, values_only=True):
+    
+    t_ws.append(row[15])
+    T_ws.append(row[16])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_ws, T_ws,
+         linestyle='-',        
+         label='Supercooling of water-salt')  # Legend label
+plt.title('Graph of temperature against time to show the supercooling of water-salt solution', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_wice1=[]
+T_wice1=[]
+for row in sheet.iter_rows(min_row=1, max_row=5704, min_col=0, max_col=24, values_only=True):
+    
+    t_wice1.append(row[18])
+    T_wice1.append(row[19])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_wice1, T_wice1,
+         linestyle='-',        
+         label='Supercooling and freezing of water i)')  # Legend label
+plt.title('Graph of temperature against time to show the supercooling and freezing of water i)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+wb = load_workbook('cool1.xlsx', data_only=True, read_only=True)
+sheet = wb.active
+t_wice12=[]
+T_wice12=[]
+for row in sheet.iter_rows(min_row=1, max_row=5704, min_col=0, max_col=24, values_only=True):
+    
+    t_wice12.append(row[21])
+    T_wice12.append(row[22])
+wb.close()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_wice12, T_wice12,
+         linestyle='-',        
+         label='Supercooling and freezing of water ii)')  # Legend label
+plt.title('Graph of temperature against time to show the supercooling and freezing of water ii)', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+plt.figure(figsize=(10, 5), dpi=100)
+
+plt.plot(t_wice1, T_wice1, 
+         color='#FFA500',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label=' i)')
+plt.plot(t_wice12, T_wice12, 
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label='ii)')
+plt.title('Graph of temperature against time to show the supercooling and freezing of water ', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Time(s)', fontsize=12)
+plt.ylabel('Temperature(C)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #
+plt.axhline(0, color='black', lw=1)       
+plt.axvline(0, color='black', lw=1)       
+plt.legend(loc='best')   
+plt.show()
+
+amps=[2.82,2.77,2.75,2.73,2.72,2.71]
+volts=[3.03,3.07,3.09,3.1,3.11,3.12]
+plt.figure(figsize=(10,5), dpi=100)
+plt.plot(amps,volts ,
+         color='#FFA500',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label=' i)')
+plt.title('Graph of the current against voltage ', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Current(I)', fontsize=12)
+plt.ylabel('Voltage(V)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #     
+plt.legend(loc='best')   
+plt.show()
+
+T=[15.823,8.78,4.117,1.119,-0.802,-2.312]
+R=[0.6985,0.6967,0.6956,0.6949,0.6941,0.6932]
+plt.figure(figsize=(10,5), dpi=100)
+plt.plot(T,R,
+         color='#FFA500',      # Professional blue hex code
+         linestyle='-',        # Solid line
+         linewidth=1,          # Line thickness
+         label=' i)')
+plt.title('Graph showing the resistance decrease as the temperature decreases ', fontsize=14, fontweight='bold', pad=15)
+plt.xlabel('Temperature(C)', fontsize=12)
+plt.ylabel('Resistance ($\Omega$)', fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6) #     
+plt.legend(loc='best')   
+plt.show()
+
+import numpy as np
+
+def find_20s_plateaus(t_list, T_list, dataset_name="Dataset"):
+    """
+    Finds a 20s plateau before and after the coldest point 
+    specifically between 3°C and 7°C.
+    """
+    t = np.array(t_list)
+    T = np.array(T_list)
+    
+    # 1. Find the coldest point (supercooling vertex)
+    min_idx = np.argmin(T)
+    
+    # 2. Define 20-second window
+    dt = t[1] - t[0]
+    pts = int(20 / dt)
+    
+    def search_segment(search_indices):
+        best_var = float('inf')
+        best_window = None
+        
+        # Iterate through indices in this segment
+        for i in range(search_indices[0], search_indices[-1] - pts):
+            window_T = T[i : i + pts]
+            # Constraint: Must be between 3 and 7 degrees
+            if np.all((window_T >= 3) & (window_T <= 7)):
+                current_var = np.var(window_T)
+                if current_var < best_var:
+                    best_var = current_var
+                    best_window = (t[i], t[i + pts], np.mean(window_T))
+        return best_window
+
+    # 3. Search segments
+    before_indices = np.where(t < t[min_idx])[0]
+    after_indices = np.where(t > t[min_idx])[0]
+    
+    plat_before = search_segment(before_indices) if len(before_indices) > pts else None
+    plat_after = search_segment(after_indices) if len(after_indices) > pts else None
+
+    # 4. Print Summary
+    print(f"\n--- {dataset_name} 20s Plateau Results ---")
+    if plat_before:
+        print(f"Pre-Coldest  (Cooling): {plat_before[0]:.1f}s to {plat_before[1]:.1f}s | Avg T: {plat_before[2]:.2f}°C")
+    else:
+        print("Pre-Coldest: No 20s window found between 3-7°C")
+        
+    if plat_after:
+        print(f"Post-Coldest (Freezing): {plat_after[0]:.1f}s to {plat_after[1]:.1f}s | Avg T: {plat_after[2]:.2f}°C")
+    else:
+        print("Post-Coldest: No 20s window found between 3-7°C")
+
+    return plat_before, plat_after
+results_i = find_20s_plateaus(t_ws, T_ws, "Dataset i")
+results_ii = find_20s_plateaus(t_weth2, T_weth2, "Dataset ii")
+results_iii = find_20s_plateaus(t_weth3, T_weth3, "Dataset iii")
